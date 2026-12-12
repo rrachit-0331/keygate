@@ -136,18 +136,20 @@ export default function LoginPage() {
         </CardHeader>
         <CardContent className="space-y-3">
           {params.get("oidc") === "failed" && (
-            <p role="alert" className="text-sm text-destructive">{t("login.oidcFailed")}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {t("login.oidcFailed")}
+            </p>
           )}
-          {oidcLink && (
-            <p className="text-sm text-muted-foreground">{t("login.oidcLink")}</p>
-          )}
+          {oidcLink && <p className="text-sm text-muted-foreground">{t("login.oidcLink")}</p>}
           {oidcEnabled && !oidcLink && otpStep === "email" && (
             <Button asChild variant="outline" className="w-full">
               <a href="/api/v1/auth/oidc/start">{t("login.oidcSignIn")}</a>
             </Button>
           )}
           {oidcLink && (
-            <a className="text-sm underline" href="/login">{t("login.oidcCancel")}</a>
+            <a className="text-sm underline" href="/login">
+              {t("login.oidcCancel")}
+            </a>
           )}
           {justSetUp && otpStep === "email" && (
             <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{t("login.setupDone")}</p>
